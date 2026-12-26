@@ -357,23 +357,18 @@ addEventListener('touchmove', e=>{ e.preventDefault(); if (!tOn) return; const d
 addEventListener('touchend', ()=>{ tOn = false; });
 $$('a[href="#"]').forEach(a=>a.addEventListener('click', e=>e.preventDefault()));
 
-// ---------- intro (measured: small word strips in, holds, grows 1.6 s from its baseline; UI fades; lamps arrive 0.2 s apart) ----------
+// ---------- intro (reuse the earlier portfolio's title, description, and portrait entrance) ----------
 function intro(){
   const w = words.w0, el = w.el;
-  const fin = { left: el.offsetLeft, width: el.querySelector('.ghost').offsetWidth }, fs = +el.dataset.fs;
-  const sc = 0.345;          // grow anchored at the baseline
-  const cx = innerWidth/2 - (fin.left + fin.width*sc/2);
-  const start = 'translate('+cx+'px,0) scale('+sc+')';
-  el.style.transformOrigin = '0 '+(fs*1.05)+'px';
-  setWord(w, 'outDown');
-  const T0 = 200;
-  animWord(w, 'in', T0, 1);
-  el.animate([{transform:start},{transform:'none'}], {duration:1600, delay:1600, easing:'cubic-bezier(.65,0,.35,1)', fill:'backwards'});
-  $$('#s0 .ui0').forEach(e=>e.animate([{opacity:0},{opacity:1}], {duration:300, delay:1600, easing:'linear', fill:'backwards'}));
-  $$('#s0 .ui1').forEach(e=>e.animate([{opacity:0,transform:'translateY('+(10*S)+'px)'},{opacity:1,transform:'none'}], {duration:400, delay:2200, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'}));
-  const lp = $('#s0 [data-k="L1"]'); if (lp) { const r = lp.getBoundingClientRect(); lp.animate([{transform:'translateY('+(-(r.bottom+40))+'px)'},{transform:'none'}], {duration:850, delay:2000, easing:'cubic-bezier(.33,1,.68,1)', fill:'backwards'}); }
   document.documentElement.classList.add('ready');
-  setTimeout(()=>{ introDone = true; }, 3300);
+  setWord(w, 'in');
+  const ease = 'cubic-bezier(.22,1,.36,1)';
+  el.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}], {duration:800,easing:ease,fill:'both'});
+  $$('#s0 .ui0').forEach(e=>e.animate([{opacity:0},{opacity:1}], {duration:450,delay:180,easing:ease,fill:'both'}));
+  $$('#s0 .ui1').forEach(e=>e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}], {duration:550,delay:250,easing:ease,fill:'both'}));
+  const portrait = $('#s0 [data-k="L1"]');
+  if (portrait) portrait.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}], {duration:800,delay:120,easing:ease,fill:'both'});
+  setTimeout(()=>{ introDone = true; }, 1100);
 }
 
 let rz; addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(layout, 80); });
